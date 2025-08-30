@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List App</title>
+    <link rel="stylesheet" href="todo.css">
+</head>
+<body>
+    <div class="container">
+        <div class="todo-app">
+            <h2>To-Do List <img src="./images/icon.png" alt="icon"></h2>
+            <div class="row">
+                <input type="text" id="input-box" placeholder="Add your task">
+                <button onclick="addTask()">Add</button>
+            </div>
+            <ul id="list-container">
+                <!--<li class="checked">Task 1</li>
+                <li>Task 2</li>
+                <li>Task 3</li>-->
+            </ul>
+        </div>
+    </div>
+
+
+    <script>
+        const inputBox = document.getElementById("input-box");
+        const listContainer = document.getElementById("list-container");
+
+        function addTask(){
+            if (inputBox.value === ''){
+                alert("You must write something")
+            }
+            else{
+                let li = document.createElement("li")  //creates li element 
+                li.innerHTML = inputBox.value;    //whatever we are writing in inputbox will be get in the li
+                listContainer.appendChild(li)  //that added task will be displayed in listContainer
+
+                let span = document.createElement("span");  //creating span tag for cross icon to remove tasks
+                span.innerHTML = "\u00d7";     //\u00d7 is the cross icon
+                li.appendChild(span)
+                }
+            inputBox.value = "";
+            saveData()  //after adding each task it will be stored here in saveData
+        }
+
+        listContainer.addEventListener("click", function(e){
+            if (e.target.tagName === "LI") {
+                e.target.classList.toggle("checked");
+                saveData();
+            } else if(e.target.tagName === "SPAN"){
+                e.target.parentElement.remove();
+                saveData();
+            }
+        },false);
+
+        //after refresh the task shld be stored
+        //all the tasks will be stored in localStorage in the name data
+        function saveData() {
+            localStorage.setItem("data", listContainer.innerHTML);
+        }
+
+        //after storage we have to get the stored data 
+        function showTask(){
+            listContainer.innerHTML = localStorage.getItem("data");
+        }
+        showTask();
+
+    </script>
+
+    
+</body>
+</html>

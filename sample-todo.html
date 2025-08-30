@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToDo List </title>
+    <link rel="stylesheet" href="sample-todo.css">
+</head>
+<body>
+    <div class="container">
+        <h2>To-Do List App</h2>
+        <div class="task-container">
+            <input type="text" placeholder="Add your task" id="inputbox">
+            <button onclick="add()">Add</button>
+            
+            <ul id="list-container">
+                <li>Hello <button onclick="deleteItem(event)">Delete</button></li>
+            </ul>
+            
+        </div>
+    </div>
+
+    <script>
+        var inputBox = document.getElementById("inputbox");
+        var listContainer = document.getElementById("list-container");
+
+        function add() {
+            var newlistItem = document.createElement("li");
+            newlistItem.innerHTML = inputBox.value + "<button onclick='deleteItem(event)'>Delete</button>";
+            listContainer.append(newlistItem);
+        }
+        function deleteItem(event) {
+            event.target.parentElement.remove();
+        }
+
+    </script>
+    
+</body>
+</html>
